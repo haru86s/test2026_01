@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light;
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", system-ui, sans-serif;
+  background: #f6f4f2;
+  color: #222;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.hero {
+  background: linear-gradient(120deg, #fff0d6, #ffffff);
+  padding: 32px 24px 24px;
+  border-bottom: 1px solid #e4ddd2;
+}
+
+.hero h1 {
+  margin: 8px 0 12px;
+  font-size: 26px;
+}
+
+.tag {
+  display: inline-block;
+  background: #ffcc6a;
+  color: #503b12;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 24px;
+}
+
+.panel {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+textarea {
+  width: 100%;
+  border-radius: 12px;
+  padding: 12px;
+  border: 1px solid #d0c7ba;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 120px;
+  background: #fffaf4;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  background: #ffb74d;
+  color: #2b1d0c;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+button#reset {
+  background: #f0e3d2;
+}
+
+pre {
+  background: #1f1f1f;
+  color: #e8e8e8;
+  padding: 16px;
+  border-radius: 12px;
+  min-height: 220px;
+  overflow: auto;
+  font-size: 12px;
+}
+
+.canvas-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+canvas {
+  background: #fff7ec;
+  border-radius: 16px;
+  border: 1px solid #eadfce;
+}
+
+.score {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  background: #fff3e0;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.hint {
+  font-size: 12px;
+  color: #666;
+}
+
+footer {
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #666;
+}

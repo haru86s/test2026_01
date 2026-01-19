@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>テキスト→描画指示デモ</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div>
+        <p class="tag">LLM → 描画指示 → お絵かきアプリ</p>
+        <h1>テキスト入力からお絵かきアプリが描画するデモ</h1>
+        <p>
+          LLM は画像を直接生成せず、描画のための<strong>構造化指示</strong>を返します。指示は JSON
+          形式で、アプリ側がキャンバス描画に変換します。
+        </p>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>1. テキスト入力</h2>
+        <textarea id="prompt" rows="5">猫が顔を洗っている様子</textarea>
+        <div class="actions">
+          <button id="send">LLMへ送信</button>
+          <button id="evaluate">評価を実行</button>
+          <button id="reset">キャンバス初期化</button>
+        </div>
+        <p class="hint">
+          LLM は「描画内容のレシピ」を返します。例: 猫の位置、色、ポーズ、背景などをパラメータ化。
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>2. LLM から返る描画指示 (JSON)</h2>
+        <pre id="llm-output" aria-live="polite"></pre>
+      </section>
+
+      <section class="panel">
+        <h2>3. お絵かきアプリの描画結果</h2>
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="520" height="520"></canvas>
+        </div>
+        <div class="score">
+          <span>目標評価: 100</span>
+          <span id="score">現在の推定: --</span>
+        </div>
+        <div class="score evaluation">
+          <span>画像評価 (差分スコア)</span>
+          <span id="image-score">未評価</span>
+        </div>
+        <p class="hint">
+          評価スコアは、指示と期待テンプレートの一致度から算出した簡易指標です。
+        </p>
+        <p class="hint">
+          画像評価は、基準となる参照描画とのピクセル差分から算出します。評価ボタンで実行してください。
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        デモ用に LLM を擬似実装しています。本番では LLM API から JSON の描画指示を取得し、同じ描画処理へ渡します。
+      </p>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
